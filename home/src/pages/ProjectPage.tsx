@@ -27,6 +27,18 @@ const SMALL_LEAD_WIDTH = 1000;
 const WALL_ROWS = 3;
 const WALL_COPIES = 4;
 
+function isDistribution(entry: unknown): boolean {
+  if (!entry || typeof entry !== "object") {
+    return false;
+  }
+  return (
+    "copies" in entry &&
+    typeof entry.copies === "number" &&
+    "percent" in entry &&
+    typeof entry.percent === "number"
+  );
+}
+
 function isLiveCard(value: unknown): value is LiveCard {
   if (!value || typeof value !== "object") {
     return false;
@@ -38,7 +50,8 @@ function isLiveCard(value: unknown): value is LiveCard {
     typeof v.number === "string" &&
     typeof v.pct === "number" &&
     typeof v.category === "string" &&
-    Array.isArray(v.dist)
+    Array.isArray(v.dist) &&
+    v.dist.every(isDistribution)
   );
 }
 
@@ -80,7 +93,53 @@ function OpenButton({ item, verb = "Open" }: { item: Project; verb?: string }) {
   );
 }
 
+const COPY_COUNTS = [1, 2, 3, 4];
+
+function CardBreakdown({ card }: { card: LiveCard }) {
+  const [copies, setCopies] = useState(2);
+  const percent = card.dist.find(entry => entry.copies === copies)?.percent ?? 0;
+  return (
+    <div className="card-breakdown">
+      <div>
+        <h3>{card.name}</h3>
+        <p>In {card.pct.toFixed(2)}% of decks</p>
+        <div aria-label="Copies per deck" className="copy-counts" role="group">
+          {COPY_COUNTS.map(n => (
+            <button
+              key={n}
+              aria-pressed={n === copies}
+              type="button"
+              onClick={() => {
+                setCopies(n);
+              }}
+            >
+              {n}
+            </button>
+          ))}
+        </div>
+        <p aria-live="polite">
+          {percent.toFixed(2)}% of decks with this card ran {copies}{" "}
+          {copies === 1 ? "copy" : "copies"}.
+        </p>
+      </div>
+      <div aria-hidden="true" className="card-fan">
+        {COPY_COUNTS.slice(0, copies).map(n => (
+          <img
+            key={n}
+            alt=""
+            loading="lazy"
+            src={cardImgSrc(card, "LG")}
+            style={{ transform: `rotate(${String((n - (copies + 1) / 2) * 15)}deg)` }}
+          />
+        ))}
+      </div>
+    </div>
+  );
+}
+
 function CardUsageList({ top }: { top: LiveCard[] }) {
+  const [selected, setSelected] = useState("");
+  const active = top.find(card => card.name === selected) ?? top[0];
   const ref = useRef<HTMLUListElement>(null);
   const [seen, setSeen] = useState(false);
 
@@ -106,46 +165,59 @@ function CardUsageList({ top }: { top: LiveCard[] }) {
   }, []);
 
   return (
-    <ul ref={ref} className={`uses${seen ? " is-seen" : ""}`}>
-      {top.map(card => {
-        const copies = [1, 2, 3, 4].map(
-          count => card.dist.find(each => each.copies === count)?.percent ?? 0
-        );
-        const tallest = Math.max(...copies, 1);
-        return (
-          <li key={`${card.set}-${card.number}`}>
-            <div className="use">
-              <img
-                alt={card.name}
-                decoding="async"
-                draggable={false}
-                height={640}
-                loading="lazy"
-                src={cardImgSrc(card, "LG")}
-                width={460}
-              />
-              <span aria-hidden="true" className="use-copies">
-                {[1, 2, 3, 4].map((count, i) => (
-                  <i
-                    key={count}
-                    style={{ "--tall": ((copies[i] ?? 0) / tallest).toFixed(3) } as CSSProperties}
-                  >
-                    <b>{count}</b>
-                  </i>
-                ))}
-              </span>
-              <span
-                className="use-share"
-                style={{ "--share": `${String(card.pct)}%` } as CSSProperties}
+    <>
+      <ul ref={ref} className={`uses${seen ? " is-seen" : ""}`}>
+        {top.map(card => {
+          const copies = COPY_COUNTS.map(
+            count => card.dist.find(each => each.copies === count)?.percent ?? 0
+          );
+          const tallest = Math.max(...copies, 1);
+          return (
+            <li key={`${card.set}-${card.number}`}>
+              <button
+                aria-pressed={active === card}
+                type="button"
+                onClick={() => {
+                  setSelected(card.name);
+                }}
               >
-                <b>{card.pct.toFixed(1)}%</b>
-              </span>
-            </div>
-            <strong>{card.name}</strong>
-          </li>
-        );
-      })}
-    </ul>
+                <span className="use">
+                  <img
+                    alt=""
+                    decoding="async"
+                    draggable={false}
+                    height={640}
+                    loading="lazy"
+                    src={cardImgSrc(card, "LG")}
+                    width={460}
+                  />
+                  <span aria-hidden="true" className="use-copies">
+                    {[1, 2, 3, 4].map((count, i) => (
+                      <i
+                        key={count}
+                        style={
+                          { "--tall": ((copies[i] ?? 0) / tallest).toFixed(3) } as CSSProperties
+                        }
+                      >
+                        <b>{count}</b>
+                      </i>
+                    ))}
+                  </span>
+                  <span
+                    className="use-share"
+                    style={{ "--share": `${String(card.pct)}%` } as CSSProperties}
+                  >
+                    <b>{card.pct.toFixed(1)}%</b>
+                  </span>
+                </span>
+                <strong>{card.name}</strong>
+              </button>
+            </li>
+          );
+        })}
+      </ul>
+      {active && <CardBreakdown card={active} />}
+    </>
   );
 }
 

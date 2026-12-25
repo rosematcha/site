@@ -183,6 +183,17 @@ test("photo samples open the selected image in the viewer", async ({ page }) => 
   await expect(page.locator("dialog.viewer")).toBeHidden();
 });
 
+test("card counts show the share among decks running the selected card", async ({ page }) => {
+  await ready(page, "/projects/ciphermaniac");
+  await page.locator(".copy-counts button").last().click();
+  await expect(page.locator(".card-fan img")).toHaveCount(4);
+  await expect(page.locator(".card-breakdown")).toContainText(
+    "6.13% of decks with this card ran 4 copies."
+  );
+  await page.locator(".uses button").nth(1).click();
+  await expect(page.locator(".card-breakdown h3")).toHaveText("Ultra Ball");
+});
+
 test("a touch swipe turns the portrait once and a tap turns it back", async ({ browser }) => {
   const page = await browser.newPage({
     hasTouch: true,
