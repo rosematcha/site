@@ -1,48 +1,85 @@
-import type { CSSProperties } from "react";
+import { useRef, useState } from "react";
 
 import { Link } from "react-router-dom";
 
 import { Icon } from "../components/Icon";
 import { Layout } from "../components/Layout";
-import { Rail } from "../components/Rail";
-import { events, type PhotoEvent } from "../data/photos";
+import { coverPhoto, events, type PhotoEvent } from "../data/photos";
 import { usePageMeta } from "../hooks/usePageMeta";
 import { shortDay } from "../lib/format";
 
 function EventStrip({ event, eager }: { event: PhotoEvent; eager: boolean }) {
-  const cover = event.photos.find(photo => photo.id === event.coverId);
-  const ordered = cover ? [cover, ...event.photos.filter(photo => photo !== cover)] : event.photos;
-
+  const start = useRef({ x: 0, y: 0, sliding: false });
+  const cover = coverPhoto(event);
+  const samples = [cover, ...event.photos.filter(photo => photo !== cover).slice(0, 4)];
+  const [active, setActive] = useState(cover);
   return (
     <article className="set-row">
-      <Link className="set-name" to={`/photos/${event.id}`}>
-        <h3>{event.title}</h3>
-        <span>{shortDay(event.date)}</span>
-        <span className="set-all">
-          See all {ordered.length}
-          <Icon name="next" />
-        </span>
-      </Link>
-      <Rail label={`${event.title} photos`} nextLabel="More photos" prevLabel="Earlier photos">
-        {ordered.map(photo => (
-          <Link key={photo.id} tabIndex={-1} to={`/photos/${event.id}#p-${photo.id}`}>
-            <img
-              alt={photo.alt}
-              decoding="async"
-              draggable={false}
-              height={photo.thumbnailHeight}
-              loading={eager ? undefined : "lazy"}
-              src={photo.thumbnail}
-              style={
-                {
-                  "--ar": `${String(photo.thumbnailWidth)}/${String(photo.thumbnailHeight)}`,
-                } as CSSProperties
+      <div>
+        <Link className="set-name" to={`/photos/${event.id}`}>
+          <h3>{event.title}</h3>
+          <span>{shortDay(event.date)}</span>
+          <span className="set-all">
+            See all {event.photos.length}
+            <Icon name="next" />
+          </span>
+        </Link>
+        <div
+          className="samples"
+          onPointerDown={e => {
+            start.current = { x: e.clientX, y: e.clientY, sliding: false };
+          }}
+          onPointerMove={e => {
+            if (e.pointerType === "mouse" || !e.isPrimary || !e.buttons) {
+              return;
+            }
+            const gesture = start.current;
+            if (
+              !gesture.sliding &&
+              Math.abs(e.clientX - gesture.x) <= Math.max(6, Math.abs(e.clientY - gesture.y))
+            ) {
+              return;
+            }
+            gesture.sliding = true;
+            const hit = document.elementFromPoint(e.clientX, e.clientY)?.closest("button");
+            if (hit && e.currentTarget.contains(hit)) {
+              const photo = samples[Number(hit.dataset.index)];
+              if (photo) {
+                setActive(photo);
               }
-              width={photo.thumbnailWidth}
-            />
-          </Link>
-        ))}
-      </Rail>
+            }
+          }}
+        >
+          {samples.map((photo, i) => (
+            <button
+              key={photo.id}
+              aria-pressed={active === photo}
+              data-index={i}
+              type="button"
+              onClick={e => {
+                if (e.detail === 0 || !start.current.sliding) {
+                  setActive(photo);
+                }
+              }}
+              onPointerEnter={e => {
+                if (e.pointerType === "mouse") {
+                  setActive(photo);
+                }
+              }}
+            >
+              <img
+                alt={photo.alt}
+                draggable={false}
+                loading={eager ? undefined : "lazy"}
+                src={photo.thumbnail}
+              />
+            </button>
+          ))}
+        </div>
+      </div>
+      <Link className="set-preview" to={`/photos/${event.id}#p-${active.id}`}>
+        <img alt={active.alt} loading={eager ? undefined : "lazy"} src={active.thumbnail} />
+      </Link>
     </article>
   );
 }

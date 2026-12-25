@@ -169,6 +169,20 @@ test("portrait follows a drag and swaps on release or keyboard activation", asyn
   await expect(front).toHaveAttribute("src", /me-camera/);
 });
 
+test("photo samples open the selected image in the viewer", async ({ page }) => {
+  await ready(page, "/photos");
+  const shoot = page.locator(".set-row").first();
+  const sample = shoot.locator("button").nth(1);
+  await sample.hover();
+  await expect(sample).toHaveAttribute("aria-pressed", "true");
+  await shoot.locator("button").nth(2).press("Enter");
+  await expect(shoot.locator(".set-preview")).toHaveAttribute("href", /#p-631$/);
+  await shoot.locator(".set-preview").click();
+  await expect(page.locator("dialog.viewer")).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(page.locator("dialog.viewer")).toBeHidden();
+});
+
 test("a touch swipe turns the portrait once and a tap turns it back", async ({ browser }) => {
   const page = await browser.newPage({
     hasTouch: true,
