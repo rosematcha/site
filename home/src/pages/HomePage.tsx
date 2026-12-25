@@ -1,4 +1,4 @@
-import { useState, type CSSProperties } from "react";
+import { useRef, useState, type CSSProperties } from "react";
 
 import { Link } from "react-router-dom";
 
@@ -123,13 +123,79 @@ function CoverImg({ event, eager }: { event: PhotoEvent; eager: boolean }) {
   );
 }
 
-export default function HomePage() {
-  usePageMeta(null);
+function PortraitStack() {
+  const start = useRef<number | null>(null);
+  const front = useRef<HTMLImageElement>(null);
   const [portraitIndex, setPortraitIndex] = useState(0);
 
+  const nextPortrait = () => {
+    setPortraitIndex(i => (i + 1) % PORTRAITS.length);
+  };
   const frontPortrait = PORTRAITS[portraitIndex] ?? PORTRAITS[0];
   const backPortrait = PORTRAITS[(portraitIndex + 1) % PORTRAITS.length] ?? PORTRAITS[0];
 
+  return frontPortrait && backPortrait ? (
+    <button
+      aria-label="Show another portrait of Reese"
+      className="portrait-stack"
+      type="button"
+      onClick={e => {
+        if (e.detail === 0) {
+          nextPortrait();
+        }
+      }}
+      onLostPointerCapture={() => {
+        start.current = null;
+        front.current?.style.removeProperty("transform");
+      }}
+      onPointerDown={e => {
+        if (!e.isPrimary || e.button !== 0) {
+          return;
+        }
+        e.currentTarget.setPointerCapture(e.pointerId);
+        start.current = e.clientX;
+      }}
+      onPointerMove={e => {
+        if (start.current === null || !front.current || !e.isPrimary) {
+          return;
+        }
+        const dx = e.clientX - start.current;
+        front.current.style.transform = `translateX(${String(dx)}px) rotate(${String(dx / 10)}deg)`;
+      }}
+      onPointerUp={e => {
+        if (e.isPrimary && start.current !== null) {
+          nextPortrait();
+        }
+      }}
+    >
+      <img
+        alt=""
+        aria-hidden="true"
+        className="me-back"
+        decoding="async"
+        draggable={false}
+        height={backPortrait.h}
+        src={backPortrait.src}
+        style={{ objectPosition: backPortrait.pos }}
+        width={backPortrait.w}
+      />
+      <img
+        ref={front}
+        alt={frontPortrait.alt}
+        className="me-front"
+        draggable={false}
+        fetchPriority="high"
+        height={frontPortrait.h}
+        src={frontPortrait.src}
+        style={{ objectPosition: frontPortrait.pos }}
+        width={frontPortrait.w}
+      />
+    </button>
+  ) : null;
+}
+
+export default function HomePage() {
+  usePageMeta(null);
   const newestSets = [...events].sort((a, b) => b.date.localeCompare(a.date));
   const lately = buildLately(newestSets[0]);
   const bigProjects = leadProjects();
@@ -142,36 +208,7 @@ export default function HomePage() {
         <h1 className="hello">
           Howdy, <span>I&apos;m Reese!</span>
         </h1>
-        {frontPortrait && backPortrait && (
-          <button
-            aria-label="Show another portrait of Reese"
-            className="portrait-stack"
-            type="button"
-            onClick={() => {
-              setPortraitIndex(i => (i + 1) % PORTRAITS.length);
-            }}
-          >
-            <img
-              alt=""
-              aria-hidden="true"
-              className="me-back"
-              decoding="async"
-              height={backPortrait.h}
-              src={backPortrait.src}
-              style={{ objectPosition: backPortrait.pos }}
-              width={backPortrait.w}
-            />
-            <img
-              alt={frontPortrait.alt}
-              className="me-front"
-              fetchPriority="high"
-              height={frontPortrait.h}
-              src={frontPortrait.src}
-              style={{ objectPosition: frontPortrait.pos }}
-              width={frontPortrait.w}
-            />
-          </button>
-        )}
+        <PortraitStack />
         <p className="intro">
           I&apos;m a web developer, photographer, organizer, and youth educator, with backgrounds in
           the arts, non-profits, and politics. I love making and doing cool things that help people.

@@ -154,3 +154,44 @@ test("prerendered pages return 200, /work redirects to /projects, and unknown pa
   expect(old.status()).toBe(301);
   expect(old.headers().location).toBe("/projects");
 });
+
+test("portrait follows a drag and swaps on release or keyboard activation", async ({ page }) => {
+  await ready(page, "/");
+  const stack = page.locator(".portrait-stack");
+  const front = stack.locator(".me-front");
+  await stack.hover();
+  await page.mouse.down();
+  await page.mouse.move(100, 200, { steps: 4 });
+  await expect(front).toHaveAttribute("style", /translateX/);
+  await page.mouse.up();
+  await expect(front).toHaveAttribute("src", /soykirb/);
+  await stack.press("Enter");
+  await expect(front).toHaveAttribute("src", /me-camera/);
+});
+
+test("a touch swipe turns the portrait once and a tap turns it back", async ({ browser }) => {
+  const page = await browser.newPage({
+    hasTouch: true,
+    isMobile: true,
+    viewport: { width: 390, height: 844 },
+  });
+  await ready(page, "/");
+  const stack = page.locator(".portrait-stack");
+  const box = await stack.boundingBox();
+  if (!box) {
+    throw new Error("Portrait missing");
+  }
+  const session = await page.context().newCDPSession(page);
+  const x = box.x + box.width / 2;
+  const y = box.y + box.height / 2;
+  await session.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: [{ x, y }] });
+  await session.send("Input.dispatchTouchEvent", {
+    type: "touchMove",
+    touchPoints: [{ x: x - 100, y }],
+  });
+  await session.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
+  await expect(stack.locator(".me-front")).toHaveAttribute("src", /soykirb/);
+  await stack.tap();
+  await expect(stack.locator(".me-front")).toHaveAttribute("src", /me-camera/);
+  await page.close();
+});

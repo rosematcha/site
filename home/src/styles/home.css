@@ -55,13 +55,15 @@
 .page-home .portrait-stack {
   background: none;
   border: 0;
-  cursor: pointer;
+  cursor: grab;
   display: block;
   grid-area: me;
   height: 0;
   min-height: 100%;
   padding: 0;
   position: relative;
+  touch-action: pan-y;
+  user-select: none;
   width: 100%;
 }
 
@@ -76,6 +78,7 @@
   height: 100%;
   inset: 0;
   object-fit: cover;
+  pointer-events: none;
   position: absolute;
   transition:
     transform 280ms var(--arrive),
@@ -106,7 +109,8 @@
 }
 
 .page-home .portrait-stack:active .me-front {
-  transform: scale(0.985);
+  cursor: grabbing;
+  transition: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
