@@ -1,17 +1,19 @@
-// every page, imported directly: the build's prerender (entry-server.tsx) and the tests
+// Every page, imported directly for build-time prerendering (entry-server.tsx) and tests.
 import type { Pages } from "../App";
 
 import GuestbookPage from "./GuestbookPage";
 import HomePage from "./HomePage";
 import NotFoundPage from "./NotFoundPage";
 import PhotosPage from "./PhotosPage";
+import ProjectPage from "./ProjectPage";
+import ProjectsPage from "./ProjectsPage";
 import ResumePage from "./ResumePage";
 import SetPage from "./SetPage";
-import WorkPage from "./WorkPage";
 
 export const pages: Pages = {
   Home: HomePage,
-  Work: WorkPage,
+  Projects: ProjectsPage,
+  Project: ProjectPage,
   Resume: ResumePage,
   Photos: PhotosPage,
   Set: SetPage,

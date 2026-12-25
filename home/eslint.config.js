@@ -25,6 +25,7 @@ export default tseslint.config(
       ...imports.configs.recommended.rules,
       ...legacy.rules,
       "import/extensions": ["error", "ignorePackages", { js: "never", jsx: "never", ts: "never", tsx: "never" }],
+      "import/no-unresolved": ["error", { ignore: ["^@rosematcha/design/"] }],
       ...reactHooks.configs.recommended.rules,
       ...jsxA11y.configs.recommended.rules,
       complexity: ['error', 12],
@@ -39,4 +40,6 @@ export default tseslint.config(
     rules: { '@typescript-eslint/no-unused-vars': ['error', { argsIgnorePattern: '^_' }] },
   },
   { files: ['src/**/*.test.{js,jsx,ts,tsx}', 'e2e/**/*.ts'], rules: { 'react-refresh/only-export-components': 'off' } },
+  { files: ['src/components/Icon.tsx'], rules: { 'react/no-danger': 'off' } },
+  { files: ['src/components/Rail.tsx'], rules: { 'jsx-a11y/no-noninteractive-tabindex': 'off' } },
 );

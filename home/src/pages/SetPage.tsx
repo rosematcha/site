@@ -1,144 +1,347 @@
-// A photo set: a sheet of prints in justified rows; a tapped print is lifted alone onto bare ground (a modal <dialog> with no fill).
-// An unknown set is Not found.
-import { useEffect, type CSSProperties } from "react";
+import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
 
-import { useParams } from "react-router-dom";
+import { Link, useLocation, useParams } from "react-router-dom";
 
-import { PRINT, srcset } from "../data/images";
+import { closeDialog, openDialog, showPreview } from "@rosematcha/design/dialog";
+
+import { Icon } from "../components/Icon";
+import { Layout } from "../components/Layout";
 import { events, type Photo, type PhotoEvent } from "../data/photos";
-import { printSizes, rowsOf } from "../data/sheet";
-import type { PageCfg } from "../engine";
-import { Label, To } from "../site/markup";
-import { Page } from "../site/Page";
-import { useEngine } from "../site/useEngine";
+import { usePageMeta } from "../hooks/usePageMeta";
+import { longDay } from "../lib/format";
+import { reducedMotion } from "../lib/motion";
 
 import NotFoundPage from "./NotFoundPage";
-import { initViewer } from "./viewer";
 
-// bake: Firefox draws each print once; the vertical sweeps swept 14.4% (1024) and 19.3% (390) at home's gains, and pictures fill
-// this first screen, so the 1024 sweep levels off near 20% from 0.62 up
-const CFG: PageCfg = { gain: { wide: [0.74, 0.62], phone: [1.25, 0.66] }, bake: true };
+const SIZES = "(min-width: 1100px) 33vw, (min-width: 651px) 50vw, 100vw";
 
-function Print({ p, i, ar, sizes }: { p: Photo; i: number; ar: number; sizes: string }) {
-  const tw = p.thumbnailWidth;
-  const img = (alt: string) => (
-    <img
-      alt={alt}
-      decoding="async"
-      draggable={false}
-      fetchPriority={i < 2 ? "high" : undefined}
-      height={p.thumbnailHeight}
-      loading={i < 2 ? undefined : "lazy"}
-      sizes={sizes}
-      src={p.thumbnail}
-      srcSet={srcset(p.src, p.width, PRINT, { src: p.thumbnail, w: tw })}
-      width={tw}
-    />
-  );
-  return (
-    <button
-      aria-label={`Enlarge photo ${String(i + 1)}: ${p.alt}`}
-      className="tile ph print-b"
-      data-i={i}
-      style={{ "--ar": ar.toFixed(4) } as CSSProperties}
-      type="button"
-    >
-      <span className="obj" data-h="8">
-        <span className="face">
-          <span className="clip">
-            <span className="ca">
-              <span className="ch r">{img(p.alt)}</span>
-              <span aria-hidden="true" className="ch g">
-                {img("")}
-              </span>
-              <span aria-hidden="true" className="ch b">
-                {img("")}
-              </span>
-            </span>
-            <span aria-hidden="true" className="pgrain" />
-          </span>
-        </span>
-      </span>
-    </button>
-  );
+function responsiveSources(photo: Photo): { src: string; srcSet?: string } {
+  if (photo.width <= 700) {
+    return { src: photo.src };
+  }
+  const base = photo.src.replace(/\.webp$/, "");
+  return {
+    src: `${base}-960.webp`,
+    srcSet: `${base}-640.webp 640w, ${base}-960.webp 960w, ${base}-1280.webp 1280w`,
+  };
 }
-function Pill({ cls, label }: { cls: string; label: string }) {
-  return (
-    <button className={`btn ${cls}`} type="button">
-      <Label>{label}</Label>
-    </button>
-  );
+
+function canTransition(): boolean {
+  return typeof document.startViewTransition === "function" && !reducedMotion();
 }
-function Sheet({ e }: { e: PhotoEvent }) {
-  const ars = e.photos.map(p => p.width / p.height);
-  const rows = rowsOf(ars);
-  const sizes = printSizes(ars, rows);
-  return (
-    <div className="sheet col">
-      {rows.map((r, j) => (
-        <div key={r.join()} className={`srow${j === rows.length - 1 ? " end" : ""}`}>
-          {r.map(i => {
-            const p = e.photos[i];
-            return p ? (
-              <Print key={p.id} ar={ars[i] ?? 1} i={i} p={p} sizes={sizes[i] ?? ""} />
-            ) : null;
-          })}
-        </div>
-      ))}
-    </div>
-  );
+
+async function crossTransition(
+  from: HTMLElement | null,
+  change: () => void,
+  getTarget: () => HTMLElement | null
+): Promise<void> {
+  if (!canTransition() || !from) {
+    change();
+    return;
+  }
+  const page = document.documentElement;
+  page.style.setProperty("--way", "0");
+  page.classList.add("is-crossing");
+  from.style.viewTransitionName = "carried";
+  const transition = document.startViewTransition(() => {
+    from.style.viewTransitionName = "";
+    change();
+    getTarget()?.style.setProperty("view-transition-name", "carried");
+  });
+  await transition.finished.catch(() => undefined);
+  getTarget()?.style.removeProperty("view-transition-name");
+  page.classList.remove("is-crossing");
 }
-function SetView({ e }: { e: PhotoEvent }) {
-  const engine = useEngine(CFG);
-  useEffect(() => {
-    void engine.current.then(k => {
-      if (k) {
-        initViewer(e, k);
+
+function SetView({
+  event,
+  newer,
+  older,
+}: {
+  event: PhotoEvent;
+  newer: PhotoEvent | undefined;
+  older: PhotoEvent | undefined;
+}) {
+  usePageMeta(`${event.title} ${event.year}`);
+  const { hash } = useLocation();
+  const viewerRef = useRef<HTMLDialogElement>(null);
+  const frameRef = useRef<HTMLDivElement>(null);
+  const [activeIndex, setActiveIndex] = useState(0);
+  const activeRef = useRef(0);
+  const { photos } = event;
+
+  const inFrame = () => frameRef.current?.querySelector<HTMLImageElement>("img") ?? null;
+  const onSheet = () =>
+    document.querySelector<HTMLImageElement>(`.shot[data-at="${String(activeRef.current)}"] img`);
+
+  const sharpen = useCallback(
+    (index: number) => {
+      const frame = frameRef.current;
+      const photo = photos[index];
+      if (frame && photo) {
+        void showPreview(frame, photo.thumbnail, photo.src, photo.alt);
+      }
+    },
+    [photos]
+  );
+
+  const showAt = useCallback(
+    (index: number, opener?: HTMLElement, crossing = false) => {
+      const next = (index + photos.length) % photos.length;
+      activeRef.current = next;
+      setActiveIndex(next);
+      const photo = photos[next];
+      const frame = frameRef.current;
+      const viewer = viewerRef.current;
+      if (!photo || !frame || !viewer) {
+        return;
+      }
+      frame.style.setProperty("--w", String(photo.width));
+      frame.style.setProperty("--shape", String(photo.width / photo.height));
+      if (!crossing) {
+        sharpen(next);
+      }
+      if (!viewer.open) {
+        openDialog(viewer, undefined, opener);
+      }
+    },
+    [photos, sharpen]
+  );
+
+  const showSmall = useCallback(
+    (index: number, opener?: HTMLElement) => {
+      const photo = photos[index];
+      const frame = frameRef.current;
+      if (!photo || !frame) {
+        return;
+      }
+      const small = new Image();
+      small.src = photo.thumbnail;
+      small.alt = photo.alt;
+      showAt(index, opener, true);
+      frame.replaceChildren(small);
+    },
+    [photos, showAt]
+  );
+
+  const openShot = (index: number, button: HTMLButtonElement) => {
+    const img = button.querySelector<HTMLImageElement>("img");
+    void crossTransition(
+      img,
+      () => {
+        showSmall(index, button);
+      },
+      inFrame
+    ).then(() => {
+      if (viewerRef.current?.open) {
+        sharpen(activeRef.current);
       }
     });
-  }, [e, engine]);
+  };
+
+  const step = useCallback(
+    (by: number) => {
+      const viewer = viewerRef.current;
+      if (!viewer) {
+        return;
+      }
+      showAt(activeRef.current + by);
+      const sheetBtn = onSheet()?.parentElement ?? undefined;
+      openDialog(
+        viewer,
+        document.activeElement instanceof HTMLElement ? document.activeElement : undefined,
+        sheetBtn
+      );
+      document.documentElement.style.setProperty("--way", String(by));
+      const img = inFrame();
+      if (img && canTransition()) {
+        img.style.animation = "step-in 280ms var(--arrive)";
+      }
+    },
+    [showAt]
+  );
+
+  const shut = useCallback(() => {
+    const viewer = viewerRef.current;
+    if (!viewer) {
+      return;
+    }
+    void crossTransition(
+      inFrame(),
+      () => {
+        closeDialog(viewer);
+      },
+      onSheet
+    );
+  }, []);
+
+  useEffect(() => {
+    const viewer = viewerRef.current;
+    if (!viewer) {
+      return undefined;
+    }
+    const onCancel = (e: Event) => {
+      e.preventDefault();
+      shut();
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "ArrowLeft") {
+        step(-1);
+      }
+      if (e.key === "ArrowRight") {
+        step(1);
+      }
+    };
+    const onBackdropClick = (e: MouseEvent) => {
+      if (e.target === viewer) {
+        shut();
+      }
+    };
+    const onClose = () => {
+      if (window.location.hash) {
+        window.history.replaceState(null, "", window.location.pathname + window.location.search);
+      }
+    };
+    viewer.addEventListener("cancel", onCancel);
+    viewer.addEventListener("keydown", onKey);
+    viewer.addEventListener("click", onBackdropClick);
+    viewer.addEventListener("close", onClose);
+    return () => {
+      viewer.removeEventListener("cancel", onCancel);
+      viewer.removeEventListener("keydown", onKey);
+      viewer.removeEventListener("click", onBackdropClick);
+      viewer.removeEventListener("close", onClose);
+    };
+  }, [shut, step]);
+
+  useEffect(() => {
+    if (!hash) {
+      return;
+    }
+    const index = photos.findIndex(photo => `#p-${photo.id}` === hash);
+    if (index < 0) {
+      return;
+    }
+    const photo = photos[index];
+    if (!photo) {
+      return;
+    }
+    const opener = document.getElementById(`p-${photo.id}`) ?? undefined;
+    showSmall(index, opener);
+    sharpen(index);
+  }, [hash, photos, sharpen, showSmall]);
+
+  const activePhoto = photos[activeIndex];
+
   return (
-    <Page set current="Photos" id="p-set" title={`${e.title} ${e.year}`}>
-      <main className="page" id="main" tabIndex={-1}>
-        <div className="shead-slot">
-          <div className="phead shead col">
-            <h1 data-ts="5" tabIndex={-1}>
-              {e.title}
-            </h1>
-            <p className="syr">{e.year}</p>
-            <To className="btn back" to={`/photos#event-${e.id}`}>
-              <Label>Back to photos</Label>
-            </To>
-          </div>
-        </div>
-        <Sheet e={e} />
-      </main>
-      <dialog className="viewer" data-light="off">
-        <Pill cls="v-close" label="Close" />
-        <div className="v-in">
-          <div className="v-stage">
-            <div className="v-fly">
-              <span className="obj v-obj" data-h="20" data-lamp="off">
-                <span className="face">
-                  <span className="clip">
-                    <img alt="" className="v-img" draggable={false} />
-                  </span>
-                </span>
-              </span>
-            </div>
-          </div>
-          <div className="v-bar">
-            <Pill cls="v-prev" label="Previous" />
-            <p aria-live="polite" className="v-cap" />
-            <Pill cls="v-next" label="Next" />
+    <Layout page="Photos" pageClass="page-set">
+      <div className="page-head set-head">
+        <h1 id="set-title">{event.title}</h1>
+        <p id="set-date">{longDay(event.date)}</p>
+      </div>
+
+      <div className="sheet" id="sheet">
+        {photos.map((photo, i) => {
+          const { src, srcSet } = responsiveSources(photo);
+          return (
+            <button
+              key={photo.id}
+              aria-haspopup="dialog"
+              className="shot"
+              data-at={i}
+              id={`p-${photo.id}`}
+              type="button"
+              onClick={e => {
+                openShot(i, e.currentTarget);
+              }}
+            >
+              <img
+                alt={photo.alt}
+                decoding="async"
+                height={photo.height}
+                loading={i < 3 ? undefined : "lazy"}
+                sizes={srcSet ? SIZES : undefined}
+                src={src}
+                srcSet={srcSet}
+                width={photo.width}
+              />
+            </button>
+          );
+        })}
+      </div>
+
+      <nav aria-label="Other sets" className="set-nav">
+        {newer && (
+          <Link to={`/photos/${newer.id}`}>
+            <span>Newer</span>
+            <strong>{newer.title}</strong>
+          </Link>
+        )}
+        {older && (
+          <Link to={`/photos/${older.id}`}>
+            <span>Older</span>
+            <strong>{older.title}</strong>
+          </Link>
+        )}
+      </nav>
+
+      <dialog ref={viewerRef} aria-label="Photo" className="rm-dialog viewer" id="viewer">
+        <button aria-label="Close" className="rm-dialog-close" type="button" onClick={shut}>
+          <Icon name="close" />
+        </button>
+        <div
+          ref={frameRef}
+          className="rm-dialog-well"
+          id="viewer-frame"
+          style={{ "--w": activePhoto?.width ?? 1600 } as CSSProperties}
+        />
+        <div className="rm-dialog-footer">
+          <a
+            className="rm-button rm-button-quiet"
+            href={activePhoto?.src ?? "#"}
+            id="viewer-full"
+            rel="noopener noreferrer"
+            target="_blank"
+          >
+            Full size
+          </a>
+          <div className="viewer-step">
+            <button
+              aria-label="Previous"
+              className="rm-button rm-button-quiet rm-button-icon"
+              type="button"
+              onClick={() => {
+                step(-1);
+              }}
+            >
+              <Icon name="back" />
+            </button>
+            <button
+              aria-label="Next"
+              className="rm-button rm-button-quiet rm-button-icon"
+              type="button"
+              onClick={() => {
+                step(1);
+              }}
+            >
+              <Icon name="next" />
+            </button>
           </div>
         </div>
       </dialog>
-    </Page>
+    </Layout>
   );
 }
+
 export default function SetPage() {
-  const { eventId } = useParams();
-  const e = events.find(x => x.id === eventId);
-  return e ? <SetView e={e} /> : <NotFoundPage />;
+  const { eventId = "" } = useParams();
+  const sorted = [...events].sort((a, b) => b.date.localeCompare(a.date));
+  const index = sorted.findIndex(set => set.id === eventId);
+  const event = sorted[index];
+
+  if (!event) {
+    return <NotFoundPage />;
+  }
+
+  return <SetView event={event} newer={sorted[index - 1]} older={sorted[index + 1]} />;
 }

@@ -1,0 +1,418 @@
+/* Project pages: standard clean layout + Ciphermaniac drifting card wall and live usage bars. */
+
+.p-head {
+  align-items: start;
+  display: grid;
+  gap: 16px 24px;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  padding-block: clamp(16px, 3vw, 36px) 0;
+}
+
+.p-head h1 {
+  font: 800 var(--text-2xl) / 1.02 var(--heading);
+  letter-spacing: -0.045em;
+  margin: 0;
+  text-wrap: balance;
+}
+
+.p-words p {
+  font-size: var(--text-lg);
+  line-height: 1.4;
+  margin: 0;
+  max-width: 34em;
+  text-wrap: pretty;
+}
+
+.p-head:not(.beside) .p-words {
+  padding-top: 0.25em;
+}
+
+.p-open {
+  font-size: var(--text-base);
+  height: auto;
+  margin-top: 20px;
+  min-height: 46px;
+  padding: 8px 16px 8px 12px;
+  text-decoration: none;
+}
+
+.p-head.beside h1,
+.p-head.beside .p-words {
+  grid-column: 1;
+}
+
+.p-lead {
+  background: var(--layer);
+  border-radius: var(--radius);
+  grid-column: 2;
+  grid-row: 1 / span 3;
+  height: auto;
+  width: 100%;
+}
+
+.p-shots {
+  display: grid;
+  gap: 24px;
+  grid-template-columns: 1600fr 500fr;
+  margin-top: clamp(24px, 4vw, 36px);
+}
+
+.p-shots img {
+  background: var(--layer);
+  border-radius: var(--radius);
+  height: auto;
+  width: 100%;
+}
+
+.p-shots .alone {
+  grid-column: 1 / -1;
+}
+
+.p-part {
+  margin-top: clamp(36px, 6vw, 72px);
+}
+
+.p-part > .year {
+  margin-bottom: 12px;
+}
+
+.p-log {
+  column-gap: 48px;
+  columns: 2;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.p-log li {
+  align-items: baseline;
+  break-inside: avoid;
+  display: grid;
+  gap: 0 12px;
+  grid-template-columns: 54px minmax(0, 1fr);
+  line-height: 1.35;
+}
+
+.p-log time {
+  color: var(--muted);
+}
+
+.p-log a {
+  display: block;
+  min-height: 44px;
+  padding-block: 11px;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--ink) 34%, transparent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  transition:
+    color var(--duration) ease-out,
+    text-decoration-color var(--duration) ease-out;
+}
+
+@media (hover: hover) {
+  .p-log a:hover {
+    color: var(--accent);
+    text-decoration-color: currentcolor;
+  }
+}
+
+.p-more {
+  display: grid;
+  gap: 24px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.p-more a {
+  text-decoration: none;
+}
+
+.p-more .crop {
+  aspect-ratio: 16 / 10;
+  display: block;
+}
+
+.p-more strong {
+  display: block;
+  font: 660 var(--text-lg) / 1.2 var(--heading);
+  letter-spacing: -0.02em;
+  margin-top: 10px;
+  transition: color var(--duration) ease-out;
+}
+
+@media (hover: hover) {
+  .p-more a:hover strong {
+    color: var(--accent);
+  }
+}
+
+/* Ciphermaniac drifting card wall + full-width story + live card usage bars */
+.b-wall {
+  height: clamp(300px, 46vw, 600px);
+  margin-inline: calc(50% - 50vw);
+  mask-image: linear-gradient(#000 45%, transparent 98%);
+  overflow: hidden;
+  position: relative;
+}
+
+.b-tilt {
+  --card: clamp(104px, 13vw, 196px);
+
+  display: grid;
+  gap: 14px;
+  left: -12vw;
+  position: absolute;
+  top: calc(var(--card) * -0.95);
+  transform: rotate(-9deg);
+  transform-origin: 62vw 50%;
+}
+
+.b-row {
+  animation: b-drift 90s linear infinite;
+  display: flex;
+  width: max-content;
+}
+
+.b-row:nth-child(2) {
+  animation-direction: reverse;
+  animation-duration: 120s;
+}
+
+.b-row:nth-child(3) {
+  animation-duration: 74s;
+}
+
+.b-row img {
+  border-radius: 4.5% / 3.2%;
+  flex: none;
+  height: auto;
+  margin-right: 14px;
+  width: var(--card);
+}
+
+@keyframes b-drift {
+  to {
+    transform: translateX(-25%);
+  }
+}
+
+.page-project-cm .p-head {
+  gap: var(--space-3);
+  grid-template-columns: minmax(0, 1fr);
+  margin-top: clamp(-90px, -5vw, -40px);
+  padding-top: 0;
+  position: relative;
+}
+
+.page-project-cm .p-head h1 {
+  font-size: clamp(44px, 7vw, 100px);
+}
+
+.s-part {
+  margin-top: clamp(40px, 5vw, 68px);
+}
+
+.s-part h2 {
+  color: var(--accent);
+  font: 760 clamp(28px, 3.2vw, 44px) / 1.05 var(--heading);
+  letter-spacing: -0.035em;
+  margin: 0 0 var(--space-2);
+}
+
+.s-part > p {
+  font-size: clamp(20px, 1.75vw, 25px);
+  line-height: 1.45;
+  margin: 0;
+  text-wrap: pretty;
+}
+
+.uses {
+  display: grid;
+  gap: var(--space-4) clamp(10px, 1.4vw, 20px);
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  list-style: none;
+  margin: clamp(24px, 3vw, 36px) 0 0;
+  padding: 0;
+}
+
+.uses strong {
+  display: block;
+  font: 640 var(--text-base) / 1.2 var(--heading);
+  letter-spacing: -0.015em;
+  margin-top: var(--space-2);
+}
+
+.use {
+  border-radius: 4.5% / 3.2%;
+  overflow: hidden;
+  position: relative;
+}
+
+.use img {
+  height: auto;
+  width: 100%;
+}
+
+.use::after {
+  background: linear-gradient(transparent, #000d 50%);
+  content: "";
+  inset: 46% 0 0;
+  position: absolute;
+}
+
+.use-copies,
+.use-share {
+  inset-inline: 5%;
+  position: absolute;
+  z-index: 1;
+}
+
+.use-copies {
+  align-items: end;
+  bottom: calc(3.5% + max(8.5%, 19px) + 19px);
+  display: grid;
+  gap: 4%;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  height: 24%;
+}
+
+.use-copies i {
+  background: var(--accent);
+  border-radius: 3px;
+  clip-path: inset(0 0 -20px);
+  display: block;
+  height: max(3px, calc(var(--tall) * 100%));
+  position: relative;
+}
+
+.use-copies b {
+  color: #fff;
+  font: 700 var(--text-xs) / 1 var(--copy);
+  inset: calc(100% + 3px) 0 auto;
+  position: absolute;
+  text-align: center;
+}
+
+.use-share {
+  align-items: center;
+  background: #000a;
+  border-radius: 3px;
+  bottom: 3.5%;
+  display: grid;
+  height: max(8.5%, 19px);
+  overflow: hidden;
+}
+
+.use-share::before {
+  background: var(--accent);
+  clip-path: inset(0);
+  content: "";
+  inset: 0 auto 0 0;
+  position: absolute;
+  width: var(--share);
+}
+
+.use-share b {
+  color: var(--paper);
+  font: 700 var(--text-sm) / 1 var(--copy);
+  font-variant-numeric: tabular-nums;
+  justify-self: start;
+  padding-inline: 6px;
+  position: relative;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .use-copies i,
+  .use-share::before {
+    transition: clip-path 620ms var(--open);
+  }
+
+  .uses:not(.is-seen) .use-copies i {
+    clip-path: inset(100% 0 -20px);
+  }
+
+  .uses:not(.is-seen) .use-share::before {
+    clip-path: inset(0 100% 0 0);
+  }
+
+  .uses li:nth-child(3n + 2) i {
+    transition-delay: 70ms;
+  }
+
+  .uses li:nth-child(3n) i {
+    transition-delay: 140ms;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .b-row {
+    animation: none;
+  }
+}
+
+@media (width <= 900px) {
+  .p-head.beside {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .p-lead {
+    grid-column: 1;
+    grid-row: auto;
+    margin-top: 12px;
+  }
+
+  .p-log {
+    columns: 1;
+  }
+}
+
+@media (width <= 768px) {
+  .uses {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .uses strong {
+    font-size: var(--text-sm);
+  }
+}
+
+@media (width <= 650px) {
+  .p-head {
+    gap: 12px;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .p-head:not(.beside) .p-words {
+    padding-top: 0;
+  }
+
+  .p-words p {
+    font-size: 18px;
+  }
+
+  .p-shots {
+    gap: 12px;
+    grid-auto-flow: dense;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .p-shots .wide {
+    grid-column: 1 / -1;
+  }
+
+  .p-shots[data-tall="1"] .tall {
+    aspect-ratio: 1;
+    grid-column: 1 / -1;
+    object-fit: cover;
+    object-position: var(--at);
+  }
+
+  .p-more {
+    gap: 12px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .p-more a:nth-child(n + 3) {
+    display: none;
+  }
+}

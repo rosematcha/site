@@ -1,98 +1,76 @@
 import { MemoryRouter } from "react-router-dom";
 
-import { render, screen, within } from "@testing-library/react";
+import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 
 import ResumePage from "./ResumePage";
 
-function resume(path = "/resume") {
+function renderResume(path = "/resume") {
   render(
     <MemoryRouter initialEntries={[path]}>
       <ResumePage />
     </MemoryRouter>
   );
 }
-describe("experience-first resume", () => {
-  it("opens all eleven roles and every supporting section by default", () => {
-    resume();
-    expect(screen.getAllByRole("article")).toHaveLength(11);
-    expect(screen.getByRole("button", { name: "All" })).toHaveAttribute("aria-pressed", "true");
-    ["Experience", "Client work", "Personal projects", "Skills", "Education"].forEach(name => {
-      expect(screen.getByRole("heading", { name, level: 2 })).toBeVisible();
-    });
+
+describe("resume page", () => {
+  it("opens on Key with five key roles, one-line summaries, and no domain chips", () => {
+    renderResume();
+    expect(screen.getByRole("button", { name: "Key" })).toHaveAttribute("aria-pressed", "true");
+    expect(screen.queryByRole("group", { name: "Playbill variant" })).not.toBeInTheDocument();
+    expect(screen.getAllByRole("button", { expanded: false })).toHaveLength(5);
+    expect(screen.getByText(/Maintain 100\+ devices/)).toBeVisible();
     expect(
-      within(screen.getByRole("main")).queryByRole("button", { expanded: false })
-    ).not.toBeInTheDocument();
+      screen.getAllByRole("heading", { name: "Client work", level: 2 }).length
+    ).toBeGreaterThan(0);
     expect(
-      screen.getByText("Developer · systems administrator · photographer · organizer · teacher")
-    ).toBeVisible();
+      screen.getAllByRole("heading", { name: "Personal projects", level: 2 }).length
+    ).toBeGreaterThan(0);
+    expect(screen.getByRole("heading", { name: "Education", level: 2 })).toBeVisible();
+    expect(screen.queryByRole("heading", { name: "Skills", level: 2 })).not.toBeInTheDocument();
   });
-  it("respects saved lens URLs while leaving skills and education visible", () => {
-    resume("/resume?lens=sysadmin");
-    expect(screen.getAllByRole("article")).toHaveLength(4);
-    expect(screen.getByRole("button", { name: "Sysadmin" })).toHaveAttribute(
-      "aria-pressed",
-      "true"
+
+  it("splits Arts and Education into separate tabs with Freelance Photography in Arts", async () => {
+    const user = userEvent.setup();
+    renderResume();
+    await user.click(screen.getByRole("button", { name: "Education" }));
+    expect(screen.getAllByRole("button", { expanded: false })).toHaveLength(2);
+    expect(screen.getByRole("heading", { name: "Skills", level: 2 })).toBeVisible();
+
+    await user.click(screen.getByRole("button", { name: "Arts" }));
+    expect(screen.getAllByRole("button", { expanded: false })).toHaveLength(5);
+    expect(screen.getByRole("button", { name: /Freelance Photography/ })).toBeVisible();
+  });
+
+  it("expands and closes one role without hiding the others", async () => {
+    const user = userEvent.setup();
+    renderResume();
+    const role = screen.getByRole("button", { name: /Systems Administrator/ });
+    await user.click(role);
+    expect(screen.getAllByRole("button", { expanded: false })).toHaveLength(4);
+    expect(role).toHaveAttribute("aria-expanded", "true");
+    await user.click(role);
+    expect(role).toHaveAttribute("aria-expanded", "false");
+  });
+  it("links lead projects internally and clients directly to their live URLs", () => {
+    renderResume();
+    expect(screen.getByRole("link", { name: "Ciphermaniac" })).toHaveAttribute(
+      "href",
+      "/projects/ciphermaniac"
     );
-    expect(screen.getByRole("heading", { name: "Education" })).toBeVisible();
-  });
-  it("searches beyond the active lens and opens the actual matching bullets", async () => {
-    const user = userEvent.setup();
-    resume("/resume?lens=sysadmin");
-    await user.type(screen.getByRole("searchbox"), "quickbooks");
-    expect(screen.getAllByRole("article")).toHaveLength(1);
-    expect(screen.getByText("Hop + Vine")).toBeVisible();
-    expect(screen.getAllByText("QuickBooks")[0]).toBeVisible();
-    expect(screen.getByRole("button", { name: "Sysadmin" })).toHaveAttribute(
-      "aria-pressed",
-      "false"
-    );
-  });
-  it("filters only experience and clears search when a lens is selected", async () => {
-    const user = userEvent.setup();
-    resume();
-    await user.type(screen.getByRole("searchbox"), "Google");
-    expect(screen.getAllByRole("article")).toHaveLength(1);
-    await user.click(screen.getByRole("button", { name: "Arts + ed" }));
-    expect(screen.getByRole("searchbox")).toHaveValue("");
-    expect(screen.getByRole("heading", { name: "Skills" })).toBeVisible();
-  });
-  it.each(["[", ".*", "kubernetes"])("handles a literal search for %s", async query => {
-    const user = userEvent.setup();
-    resume();
-    await user.type(screen.getByRole("searchbox"), query === "[" ? "[[" : query);
-    expect(screen.getByText("No roles match.")).toBeVisible();
-    expect(screen.getByRole("heading", { name: "Education" })).toBeVisible();
-  });
-  it("keeps the skill match visible even without a matching role", async () => {
-    const user = userEvent.setup();
-    resume();
-    await user.type(screen.getByRole("searchbox"), "React");
-    const section = screen.getByRole("heading", { name: "Skills" }).parentElement;
-    expect(section).not.toBeNull();
-    if (section) {
-      expect(within(section).getByText("React")).toBeVisible();
-    }
-  });
-  it("links client and project names back to their actual Work entries", () => {
-    resume();
     expect(screen.getByRole("link", { name: "SAY Sí" })).toHaveAttribute(
       "href",
-      "/work#client-say-s"
-    );
-    expect(screen.getByRole("link", { name: "FilmScraper" })).toHaveAttribute(
-      "href",
-      "/work#project-filmscraper"
+      "https://saysi.org"
     );
   });
-  it("prints without mutating the visible resume", async () => {
-    const print = vi.spyOn(window, "print").mockImplementation(() => undefined);
+
+  it("prints when Print / PDF is clicked", async () => {
+    const printSpy = vi.spyOn(window, "print").mockImplementation(() => undefined);
     const user = userEvent.setup();
-    resume();
+    renderResume();
     await user.click(screen.getByRole("button", { name: "Print / PDF" }));
-    expect(print).toHaveBeenCalledOnce();
-    expect(screen.getAllByRole("article")).toHaveLength(11);
-    print.mockRestore();
+    expect(printSpy).toHaveBeenCalledOnce();
+    printSpy.mockRestore();
   });
 });

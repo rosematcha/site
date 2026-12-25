@@ -1,0 +1,570 @@
+[
+  {
+    "name": "Boss's Orders",
+    "set": "MEG",
+    "number": "114",
+    "pct": 91.24,
+    "dist": [
+      { "copies": 1, "players": 372, "percent": 4.93 },
+      { "copies": 2, "players": 3644, "percent": 48.26 },
+      { "copies": 3, "players": 3071, "percent": 40.68 },
+      { "copies": 4, "players": 463, "percent": 6.13 }
+    ],
+    "category": "trainer/supporter"
+  },
+  {
+    "name": "Ultra Ball",
+    "set": "MEG",
+    "number": "131",
+    "pct": 80.65,
+    "dist": [
+      { "copies": 1, "players": 535, "percent": 8.02 },
+      { "copies": 2, "players": 810, "percent": 12.14 },
+      { "copies": 3, "players": 1977, "percent": 29.62 },
+      { "copies": 4, "players": 3352, "percent": 50.22 }
+    ],
+    "category": "trainer/item"
+  },
+  {
+    "name": "Lillie's Determination",
+    "set": "MEG",
+    "number": "119",
+    "pct": 78.07,
+    "dist": [
+      { "copies": 1, "players": 172, "percent": 2.66 },
+      { "copies": 2, "players": 781, "percent": 12.09 },
+      { "copies": 3, "players": 843, "percent": 13.05 },
+      { "copies": 4, "players": 4664, "percent": 72.2 }
+    ],
+    "category": "trainer/supporter"
+  },
+  {
+    "name": "Night Stretcher",
+    "set": "SFA",
+    "number": "061",
+    "pct": 77.03,
+    "dist": [
+      { "copies": 1, "players": 1409, "percent": 22.11 },
+      { "copies": 2, "players": 3526, "percent": 55.32 },
+      { "copies": 3, "players": 1311, "percent": 20.57 },
+      { "copies": 4, "players": 128, "percent": 2.01 }
+    ],
+    "category": "trainer/item"
+  },
+  {
+    "name": "Fezandipiti ex",
+    "set": "SFA",
+    "number": "038",
+    "pct": 69.18,
+    "dist": [
+      { "copies": 1, "players": 5609, "percent": 97.97 },
+      { "copies": 2, "players": 115, "percent": 2.01 },
+      { "copies": 3, "players": 1, "percent": 0.02 }
+    ],
+    "category": "pokemon"
+  },
+  {
+    "name": "Poké Pad",
+    "set": "ASC",
+    "number": "198",
+    "pct": 67.53,
+    "dist": [
+      { "copies": 1, "players": 344, "percent": 6.16 },
+      { "copies": 2, "players": 704, "percent": 12.6 },
+      { "copies": 3, "players": 1102, "percent": 19.72 },
+      { "copies": 4, "players": 3438, "percent": 61.52 }
+    ],
+    "category": "trainer/item"
+  },
+  {
+    "name": "Meowth ex",
+    "set": "POR",
+    "number": "062",
+    "pct": 59.69,
+    "dist": [
+      { "copies": 1, "players": 3596, "percent": 72.81 },
+      { "copies": 2, "players": 855, "percent": 17.31 },
+      { "copies": 3, "players": 485, "percent": 9.82 },
+      { "copies": 4, "players": 3, "percent": 0.06 }
+    ],
+    "category": "pokemon"
+  },
+  {
+    "name": "Buddy-Buddy Poffin",
+    "set": "TEF",
+    "number": "144",
+    "pct": 57.06,
+    "dist": [
+      { "copies": 1, "players": 395, "percent": 8.37 },
+      { "copies": 2, "players": 629, "percent": 13.32 },
+      { "copies": 3, "players": 796, "percent": 16.86 },
+      { "copies": 4, "players": 2902, "percent": 61.46 }
+    ],
+    "category": "trainer/item"
+  },
+  {
+    "name": "Judge",
+    "set": "DRI",
+    "number": "167",
+    "pct": 55.35,
+    "dist": [
+      { "copies": 1, "players": 2992, "percent": 65.33 },
+      { "copies": 2, "players": 1330, "percent": 29.04 },
+      { "copies": 3, "players": 149, "percent": 3.25 },
+      { "copies": 4, "players": 109, "percent": 2.38 }
+    ],
+    "category": "trainer/supporter"
+  },
+  {
+    "name": "Special Red Card",
+    "set": "CRI",
+    "number": "082",
+    "pct": 46.02,
+    "dist": [
+      { "copies": 1, "players": 3330, "percent": 87.45 },
+      { "copies": 2, "players": 356, "percent": 9.35 },
+      { "copies": 3, "players": 120, "percent": 3.15 },
+      { "copies": 4, "players": 2, "percent": 0.05 }
+    ],
+    "category": "trainer/item"
+  },
+  {
+    "name": "Psychic Energy",
+    "set": "MEE",
+    "number": "005",
+    "pct": 35.72,
+    "dist": [
+      { "copies": 1, "players": 202, "percent": 6.83 },
+      { "copies": 2, "players": 629, "percent": 21.28 },
+      { "copies": 3, "players": 1579, "percent": 53.42 },
+      { "copies": 4, "players": 404, "percent": 13.67 },
+      { "copies": 5, "players": 49, "percent": 1.66 },
+      { "copies": 6, "players": 25, "percent": 0.85 },
+      { "copies": 7, "players": 17, "percent": 0.58 },
+      { "copies": 8, "players": 21, "percent": 0.71 },
+      { "copies": 9, "players": 10, "percent": 0.34 },
+      { "copies": 10, "players": 10, "percent": 0.34 },
+      { "copies": 11, "players": 3, "percent": 0.1 },
+      { "copies": 12, "players": 5, "percent": 0.17 },
+      { "copies": 14, "players": 1, "percent": 0.03 },
+      { "copies": 17, "players": 1, "percent": 0.03 }
+    ],
+    "category": "energy/basic"
+  },
+  {
+    "name": "Switch",
+    "set": "MEG",
+    "number": "130",
+    "pct": 34.55,
+    "dist": [
+      { "copies": 1, "players": 2069, "percent": 72.37 },
+      { "copies": 2, "players": 634, "percent": 22.18 },
+      { "copies": 3, "players": 89, "percent": 3.11 },
+      { "copies": 4, "players": 67, "percent": 2.34 }
+    ],
+    "category": "trainer/item"
+  },
+  {
+    "name": "Crispin",
+    "set": "SCR",
+    "number": "133",
+    "pct": 29.68,
+    "dist": [
+      { "copies": 1, "players": 192, "percent": 7.82 },
+      { "copies": 2, "players": 1376, "percent": 56.03 },
+      { "copies": 3, "players": 290, "percent": 11.81 },
+      { "copies": 4, "players": 598, "percent": 24.35 }
+    ],
+    "category": "trainer/supporter"
+  },
+  {
+    "name": "Latias ex",
+    "set": "SSP",
+    "number": "076",
+    "pct": 27.65,
+    "dist": [
+      { "copies": 1, "players": 434, "percent": 18.97 },
+      { "copies": 2, "players": 1784, "percent": 77.97 },
+      { "copies": 3, "players": 70, "percent": 3.06 }
+    ],
+    "category": "pokemon"
+  },
+  {
+    "name": "Fire Energy",
+    "set": "MEE",
+    "number": "002",
+    "pct": 27.27,
+    "dist": [
+      { "copies": 1, "players": 153, "percent": 6.78 },
+      { "copies": 2, "players": 154, "percent": 6.82 },
+      { "copies": 3, "players": 1043, "percent": 46.21 },
+      { "copies": 4, "players": 141, "percent": 6.25 },
+      { "copies": 5, "players": 181, "percent": 8.02 },
+      { "copies": 6, "players": 48, "percent": 2.13 },
+      { "copies": 7, "players": 49, "percent": 2.17 },
+      { "copies": 8, "players": 97, "percent": 4.3 },
+      { "copies": 9, "players": 91, "percent": 4.03 },
+      { "copies": 10, "players": 277, "percent": 12.27 },
+      { "copies": 11, "players": 6, "percent": 0.27 },
+      { "copies": 12, "players": 4, "percent": 0.18 },
+      { "copies": 13, "players": 2, "percent": 0.09 },
+      { "copies": 14, "players": 1, "percent": 0.04 },
+      { "copies": 16, "players": 1, "percent": 0.04 },
+      { "copies": 17, "players": 8, "percent": 0.35 },
+      { "copies": 20, "players": 1, "percent": 0.04 }
+    ],
+    "category": "energy/basic"
+  },
+  {
+    "name": "Team Rocket's Petrel",
+    "set": "DRI",
+    "number": "176",
+    "pct": 26.73,
+    "dist": [
+      { "copies": 1, "players": 579, "percent": 26.18 },
+      { "copies": 2, "players": 313, "percent": 14.15 },
+      { "copies": 3, "players": 186, "percent": 8.41 },
+      { "copies": 4, "players": 1134, "percent": 51.27 }
+    ],
+    "category": "trainer/supporter"
+  },
+  {
+    "name": "Unfair Stamp",
+    "set": "TWM",
+    "number": "165",
+    "pct": 26.24,
+    "dist": [{ "copies": 1, "players": 2171, "percent": 100 }],
+    "category": "trainer/item/acespec"
+  },
+  {
+    "name": "Shaymin",
+    "set": "DRI",
+    "number": "010",
+    "pct": 25.57,
+    "dist": [
+      { "copies": 1, "players": 2113, "percent": 99.86 },
+      { "copies": 2, "players": 2, "percent": 0.09 },
+      { "copies": 3, "players": 1, "percent": 0.05 }
+    ],
+    "category": "pokemon"
+  },
+  {
+    "name": "Mega Kangaskhan ex",
+    "set": "MEG",
+    "number": "104",
+    "pct": 25.55,
+    "dist": [
+      { "copies": 1, "players": 41, "percent": 1.94 },
+      { "copies": 2, "players": 206, "percent": 9.74 },
+      { "copies": 3, "players": 619, "percent": 29.28 },
+      { "copies": 4, "players": 1248, "percent": 59.04 }
+    ],
+    "category": "pokemon"
+  },
+  {
+    "name": "Budew",
+    "set": "PRE",
+    "number": "004",
+    "pct": 25.24,
+    "dist": [
+      { "copies": 1, "players": 1144, "percent": 54.76 },
+      { "copies": 2, "players": 920, "percent": 44.04 },
+      { "copies": 3, "players": 16, "percent": 0.77 },
+      { "copies": 4, "players": 9, "percent": 0.43 }
+    ],
+    "category": "pokemon"
+  },
+  {
+    "name": "Darkness Energy",
+    "set": "MEE",
+    "number": "007",
+    "pct": 25.1,
+    "dist": [
+      { "copies": 1, "players": 62, "percent": 2.99 },
+      { "copies": 2, "players": 844, "percent": 40.64 },
+      { "copies": 3, "players": 389, "percent": 18.73 },
+      { "copies": 4, "players": 38, "percent": 1.83 },
+      { "copies": 5, "players": 30, "percent": 1.44 },
+      { "copies": 6, "players": 16, "percent": 0.77 },
+      { "copies": 7, "players": 82, "percent": 3.95 },
+      { "copies": 8, "players": 432, "percent": 20.8 },
+      { "copies": 9, "players": 128, "percent": 6.16 },
+      { "copies": 10, "players": 35, "percent": 1.69 },
+      { "copies": 11, "players": 16, "percent": 0.77 },
+      { "copies": 13, "players": 2, "percent": 0.1 },
+      { "copies": 15, "players": 1, "percent": 0.05 },
+      { "copies": 17, "players": 1, "percent": 0.05 },
+      { "copies": 24, "players": 1, "percent": 0.05 }
+    ],
+    "category": "energy/basic"
+  },
+  {
+    "name": "Rare Candy",
+    "set": "MEG",
+    "number": "125",
+    "pct": 25.05,
+    "dist": [
+      { "copies": 1, "players": 337, "percent": 16.26 },
+      { "copies": 2, "players": 906, "percent": 43.7 },
+      { "copies": 3, "players": 583, "percent": 28.12 },
+      { "copies": 4, "players": 247, "percent": 11.92 }
+    ],
+    "category": "trainer/item"
+  },
+  {
+    "name": "Air Balloon",
+    "set": "BLK",
+    "number": "079",
+    "pct": 23.95,
+    "dist": [
+      { "copies": 1, "players": 770, "percent": 38.85 },
+      { "copies": 2, "players": 940, "percent": 47.43 },
+      { "copies": 3, "players": 237, "percent": 11.96 },
+      { "copies": 4, "players": 35, "percent": 1.77 }
+    ],
+    "category": "trainer/tool"
+  },
+  {
+    "name": "Munkidori",
+    "set": "TWM",
+    "number": "095",
+    "pct": 23.9,
+    "dist": [
+      { "copies": 1, "players": 399, "percent": 20.17 },
+      { "copies": 2, "players": 1410, "percent": 71.28 },
+      { "copies": 3, "players": 85, "percent": 4.3 },
+      { "copies": 4, "players": 84, "percent": 4.25 }
+    ],
+    "category": "pokemon"
+  },
+  {
+    "name": "Hilda",
+    "set": "WHT",
+    "number": "084",
+    "pct": 23.34,
+    "dist": [
+      { "copies": 1, "players": 228, "percent": 11.81 },
+      { "copies": 2, "players": 680, "percent": 35.21 },
+      { "copies": 3, "players": 596, "percent": 30.86 },
+      { "copies": 4, "players": 427, "percent": 22.11 }
+    ],
+    "category": "trainer/supporter"
+  },
+  {
+    "name": "Dawn",
+    "set": "PFL",
+    "number": "087",
+    "pct": 21.31,
+    "dist": [
+      { "copies": 1, "players": 902, "percent": 51.16 },
+      { "copies": 2, "players": 335, "percent": 19 },
+      { "copies": 3, "players": 259, "percent": 14.69 },
+      { "copies": 4, "players": 267, "percent": 15.14 }
+    ],
+    "category": "trainer/supporter"
+  },
+  {
+    "name": "Cyrano",
+    "set": "SSP",
+    "number": "170",
+    "pct": 21.06,
+    "dist": [
+      { "copies": 1, "players": 519, "percent": 29.78 },
+      { "copies": 2, "players": 824, "percent": 47.27 },
+      { "copies": 3, "players": 287, "percent": 16.47 },
+      { "copies": 4, "players": 113, "percent": 6.48 }
+    ],
+    "category": "trainer/supporter"
+  },
+  {
+    "name": "Grass Energy",
+    "set": "MEE",
+    "number": "001",
+    "pct": 20.97,
+    "dist": [
+      { "copies": 1, "players": 68, "percent": 3.92 },
+      { "copies": 2, "players": 81, "percent": 4.67 },
+      { "copies": 3, "players": 87, "percent": 5.01 },
+      { "copies": 4, "players": 109, "percent": 6.28 },
+      { "copies": 5, "players": 178, "percent": 10.26 },
+      { "copies": 6, "players": 431, "percent": 24.84 },
+      { "copies": 7, "players": 23, "percent": 1.33 },
+      { "copies": 8, "players": 23, "percent": 1.33 },
+      { "copies": 9, "players": 12, "percent": 0.69 },
+      { "copies": 10, "players": 14, "percent": 0.81 },
+      { "copies": 11, "players": 20, "percent": 1.15 },
+      { "copies": 12, "players": 73, "percent": 4.21 },
+      { "copies": 13, "players": 206, "percent": 11.87 },
+      { "copies": 14, "players": 52, "percent": 3 },
+      { "copies": 15, "players": 38, "percent": 2.19 },
+      { "copies": 16, "players": 166, "percent": 9.57 },
+      { "copies": 17, "players": 77, "percent": 4.44 },
+      { "copies": 18, "players": 75, "percent": 4.32 },
+      { "copies": 19, "players": 2, "percent": 0.12 }
+    ],
+    "category": "energy/basic"
+  },
+  {
+    "name": "Dudunsparce",
+    "set": "TEF",
+    "number": "129",
+    "pct": 20.79,
+    "dist": [
+      { "copies": 1, "players": 805, "percent": 46.8 },
+      { "copies": 2, "players": 687, "percent": 39.94 },
+      { "copies": 3, "players": 217, "percent": 12.62 },
+      { "copies": 4, "players": 11, "percent": 0.64 }
+    ],
+    "category": "pokemon"
+  },
+  {
+    "name": "Lillie's Clefairy ex",
+    "set": "JTG",
+    "number": "056",
+    "pct": 20.76,
+    "dist": [
+      { "copies": 1, "players": 978, "percent": 56.93 },
+      { "copies": 2, "players": 709, "percent": 41.27 },
+      { "copies": 3, "players": 26, "percent": 1.51 },
+      { "copies": 4, "players": 5, "percent": 0.29 }
+    ],
+    "category": "pokemon"
+  },
+  {
+    "name": "Secret Box",
+    "set": "TWM",
+    "number": "163",
+    "pct": 18.45,
+    "dist": [{ "copies": 1, "players": 1527, "percent": 100 }],
+    "category": "trainer/item/acespec"
+  },
+  {
+    "name": "Gravity Mountain",
+    "set": "SSP",
+    "number": "177",
+    "pct": 18.07,
+    "dist": [
+      { "copies": 1, "players": 1046, "percent": 69.97 },
+      { "copies": 2, "players": 403, "percent": 26.96 },
+      { "copies": 3, "players": 41, "percent": 2.74 },
+      { "copies": 4, "players": 5, "percent": 0.33 }
+    ],
+    "category": "trainer/stadium"
+  },
+  {
+    "name": "Team Rocket's Watchtower",
+    "set": "DRI",
+    "number": "180",
+    "pct": 17.85,
+    "dist": [
+      { "copies": 1, "players": 664, "percent": 44.96 },
+      { "copies": 2, "players": 677, "percent": 45.84 },
+      { "copies": 3, "players": 129, "percent": 8.73 },
+      { "copies": 4, "players": 7, "percent": 0.47 }
+    ],
+    "category": "trainer/stadium"
+  },
+  {
+    "name": "Ciphermaniac's Codebreaking",
+    "set": "TEF",
+    "number": "145",
+    "pct": 16.68,
+    "dist": [
+      { "copies": 1, "players": 855, "percent": 61.96 },
+      { "copies": 2, "players": 137, "percent": 9.93 },
+      { "copies": 3, "players": 199, "percent": 14.42 },
+      { "copies": 4, "players": 189, "percent": 13.7 }
+    ],
+    "category": "trainer/supporter"
+  },
+  {
+    "name": "Fighting Energy",
+    "set": "MEE",
+    "number": "006",
+    "pct": 16.46,
+    "dist": [
+      { "copies": 1, "players": 97, "percent": 7.12 },
+      { "copies": 2, "players": 468, "percent": 34.36 },
+      { "copies": 3, "players": 45, "percent": 3.3 },
+      { "copies": 4, "players": 108, "percent": 7.93 },
+      { "copies": 5, "players": 39, "percent": 2.86 },
+      { "copies": 6, "players": 13, "percent": 0.95 },
+      { "copies": 7, "players": 38, "percent": 2.79 },
+      { "copies": 8, "players": 96, "percent": 7.05 },
+      { "copies": 9, "players": 135, "percent": 9.91 },
+      { "copies": 10, "players": 85, "percent": 6.24 },
+      { "copies": 11, "players": 185, "percent": 13.58 },
+      { "copies": 12, "players": 29, "percent": 2.13 },
+      { "copies": 13, "players": 7, "percent": 0.51 },
+      { "copies": 14, "players": 12, "percent": 0.88 },
+      { "copies": 15, "players": 1, "percent": 0.07 },
+      { "copies": 16, "players": 4, "percent": 0.29 }
+    ],
+    "category": "energy/basic"
+  },
+  {
+    "name": "Pokégear 3.0",
+    "set": "BLK",
+    "number": "084",
+    "pct": 15.85,
+    "dist": [
+      { "copies": 1, "players": 225, "percent": 17.15 },
+      { "copies": 2, "players": 565, "percent": 43.06 },
+      { "copies": 3, "players": 249, "percent": 18.98 },
+      { "copies": 4, "players": 273, "percent": 20.81 }
+    ],
+    "category": "trainer/item"
+  },
+  {
+    "name": "Talonflame ex",
+    "set": "DLR",
+    "number": "088",
+    "pct": 15.83,
+    "dist": [
+      { "copies": 1, "players": 479, "percent": 36.56 },
+      { "copies": 2, "players": 617, "percent": 47.1 },
+      { "copies": 3, "players": 174, "percent": 13.28 },
+      { "copies": 4, "players": 40, "percent": 3.05 }
+    ],
+    "category": "pokemon"
+  },
+  {
+    "name": "Dreepy",
+    "set": "TWM",
+    "number": "128",
+    "pct": 15.41,
+    "dist": [
+      { "copies": 1, "players": 3, "percent": 0.24 },
+      { "copies": 2, "players": 166, "percent": 13.02 },
+      { "copies": 3, "players": 58, "percent": 4.55 },
+      { "copies": 4, "players": 1048, "percent": 82.2 }
+    ],
+    "category": "pokemon"
+  },
+  {
+    "name": "Drakloak",
+    "set": "TWM",
+    "number": "129",
+    "pct": 15.4,
+    "dist": [
+      { "copies": 1, "players": 2, "percent": 0.16 },
+      { "copies": 2, "players": 169, "percent": 13.27 },
+      { "copies": 3, "players": 62, "percent": 4.87 },
+      { "copies": 4, "players": 1041, "percent": 81.71 }
+    ],
+    "category": "pokemon"
+  },
+  {
+    "name": "Energy Switch",
+    "set": "MEG",
+    "number": "115",
+    "pct": 14.9,
+    "dist": [
+      { "copies": 1, "players": 166, "percent": 13.46 },
+      { "copies": 2, "players": 135, "percent": 10.95 },
+      { "copies": 3, "players": 114, "percent": 9.25 },
+      { "copies": 4, "players": 818, "percent": 66.34 }
+    ],
+    "category": "trainer/item"
+  }
+]

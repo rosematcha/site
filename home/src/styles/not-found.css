@@ -1,0 +1,18 @@
+/* Not found */
+
+.page-404 .nf {
+  padding-block: clamp(48px, 10vw, 120px);
+}
+
+.page-404 .nf h1 {
+  font: 800 clamp(44px, 7vw, 84px) / 0.98 var(--heading);
+  letter-spacing: -0.05em;
+  margin: 0 0 var(--space-4);
+}
+
+.page-404 .nf p {
+  color: var(--muted);
+  font-size: var(--text-lg);
+  margin: 0 0 var(--space-5);
+  max-width: 34em;
+}

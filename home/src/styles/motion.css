@@ -1,0 +1,141 @@
+/* Motion every page shares. Things give when pressed, fade both ways on hover, and carry over from page to page. */
+
+:root {
+  --arrive: cubic-bezier(0.2, 0.7, 0.3, 1);
+  --land: linear(
+    0,
+    0.032 4%,
+    0.24 13%,
+    0.61 26%,
+    0.84 37%,
+    0.96 48%,
+    1.008 58%,
+    1.018 68%,
+    1.012 80%,
+    1.003 92%,
+    1
+  );
+  --open: cubic-bezier(0.2, 0.8, 0.25, 1);
+  --way: 0;
+}
+
+@keyframes leave {
+  to {
+    opacity: 0;
+    transform: translateX(calc(var(--way) * -12px));
+  }
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translateX(calc(var(--way) * 24px));
+  }
+}
+
+@keyframes step-in {
+  from {
+    opacity: 0;
+    transform: translateX(calc(var(--way) * 36px));
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .top {
+    view-transition-name: top;
+  }
+
+  .top .rm-nav [aria-current="page"]::after {
+    view-transition-name: nav-line;
+  }
+
+  ::view-transition {
+    background: var(--grain) var(--paper);
+  }
+
+  :root[data-sheen="on"]::view-transition {
+    background:
+      var(--glow),
+      var(--grain) color-mix(in srgb, var(--paper) 86%, black);
+  }
+
+  ::view-transition-old(root) {
+    animation: leave 60ms ease-in both;
+  }
+
+  ::view-transition-new(root) {
+    animation: arrive 140ms var(--arrive) 50ms both;
+  }
+
+  .is-crossing .top {
+    view-transition-name: none;
+  }
+
+  .is-crossing .top .rm-nav [aria-current="page"]::after {
+    view-transition-name: none;
+  }
+
+  ::view-transition-group(*) {
+    animation-duration: 180ms;
+    animation-timing-function: var(--land);
+  }
+
+  ::view-transition-group(carried),
+  ::view-transition-group(carried-name) {
+    animation-duration: 230ms;
+    z-index: 1;
+  }
+
+  ::view-transition-group(carried-name) {
+    z-index: 2;
+  }
+
+  ::view-transition-old(carried),
+  ::view-transition-new(carried) {
+    animation-duration: 100ms;
+    height: 100%;
+    object-fit: cover;
+    object-position: 0 0;
+    width: 100%;
+  }
+
+  ::view-transition-old(carried-name),
+  ::view-transition-new(carried-name) {
+    animation-duration: 80ms;
+    height: 100%;
+    width: auto;
+  }
+
+  /* Pictures you can press give a little under the finger. */
+  .item .crop,
+  .shot,
+  .rail a,
+  .p-more a .crop {
+    transition: scale 160ms var(--arrive);
+  }
+
+  .item:active .crop,
+  .shot:active,
+  .rail:not(.is-dragging) a:active,
+  .p-more a:active .crop {
+    scale: 0.975;
+    transition-duration: 70ms;
+  }
+
+  .rm-button {
+    transition:
+      background-color var(--duration),
+      filter var(--duration),
+      scale 160ms var(--arrive),
+      transform var(--duration);
+  }
+
+  .rm-button:active {
+    scale: 0.96;
+    transition-duration: 70ms;
+  }
+
+  .rm-button svg {
+    transition: translate 160ms var(--arrive);
+  }
+}

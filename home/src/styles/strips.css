@@ -1,0 +1,215 @@
+/* Strips of photos and Home bands: horizontal rails that drift on their own, pause on hover, and step with arrows. */
+
+.yr {
+  column-gap: 24px;
+  display: grid;
+  grid-template-columns: 136px minmax(0, 1fr);
+  padding-top: 24px;
+}
+
+.yr .year {
+  padding-top: 2px;
+}
+
+.set-row {
+  align-items: start;
+  column-gap: 24px;
+  display: grid;
+  grid-template-columns: 210px minmax(0, 1fr);
+  padding-bottom: 16px;
+}
+
+.set-name {
+  display: block;
+  padding: 2px 0 8px;
+  text-decoration: none;
+}
+
+.set-name h3 {
+  font: 660 var(--text-lg) / 1.15 var(--heading);
+  letter-spacing: -0.02em;
+  margin: 0;
+  transition: color var(--duration) ease-out;
+}
+
+.set-name span {
+  color: var(--muted);
+  display: block;
+  font-size: var(--text-sm);
+  margin-top: 4px;
+}
+
+.set-name .set-all {
+  align-items: center;
+  color: var(--ink);
+  display: inline-flex;
+  gap: 4px;
+  margin-top: 12px;
+  transition: color var(--duration) ease-out;
+}
+
+.set-all svg {
+  height: 16px;
+  transition: translate 160ms var(--arrive);
+  width: 16px;
+}
+
+@media (hover: hover) {
+  .set-name:hover :is(h3, .set-all) {
+    color: var(--accent);
+  }
+
+  .set-name:hover .set-all svg {
+    translate: 3px 0;
+  }
+}
+
+.rail-box {
+  min-width: 0;
+  position: relative;
+}
+
+.rail-step {
+  background: var(--paper);
+  border: 0;
+  border-radius: var(--radius);
+  color: var(--ink);
+  cursor: pointer;
+  display: grid;
+  height: 44px;
+  margin-top: -22px;
+  opacity: 0;
+  padding: 0;
+  place-items: center;
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transition:
+    color var(--duration) ease-out,
+    opacity 160ms var(--arrive),
+    scale 160ms var(--arrive);
+  width: 44px;
+}
+
+.rail-step[data-way="-1"] {
+  left: 8px;
+  right: auto;
+}
+
+.rail-step[hidden] {
+  display: none;
+}
+
+.rail-box:hover .rail-step,
+.rail-box:has(:focus-visible) .rail-step {
+  opacity: 1;
+}
+
+.rail-step:active {
+  scale: 0.94;
+}
+
+.rail-step svg {
+  height: 20px;
+  width: 20px;
+}
+
+@media (hover: hover) {
+  .rail-step:hover {
+    color: var(--accent);
+  }
+}
+
+.rail {
+  border-radius: var(--radius);
+  cursor: grab;
+  overflow: clip;
+  touch-action: pan-y pinch-zoom;
+}
+
+.rail-track {
+  display: flex;
+  gap: 8px;
+  position: relative;
+  width: max-content;
+  will-change: transform;
+}
+
+.rail.is-dragging {
+  cursor: grabbing;
+  user-select: none;
+}
+
+.rail a {
+  border-radius: var(--radius-sm);
+  flex: none;
+}
+
+.rail img {
+  aspect-ratio: var(--ar);
+  background: var(--layer);
+  border-radius: var(--radius-sm);
+  height: 150px;
+  max-width: none;
+  -webkit-user-drag: none;
+  width: auto;
+}
+
+@media (width <= 1100px) {
+  .set-row {
+    grid-template-columns: 170px minmax(0, 1fr);
+  }
+
+  .rail img {
+    height: 130px;
+  }
+}
+
+@media (width <= 899px) {
+  .yr {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .yr .year {
+    padding-bottom: 10px;
+  }
+}
+
+@media (width <= 650px) {
+  .set-row {
+    grid-template-columns: minmax(0, 1fr);
+    padding-bottom: 12px;
+  }
+
+  .set-name {
+    align-items: baseline;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 12px;
+    min-height: 44px;
+    padding: 8px 0 4px;
+  }
+
+  .set-name span,
+  .set-name .set-all {
+    margin: 0;
+  }
+
+  .set-name .set-all {
+    margin-left: auto;
+  }
+
+  .rail-step,
+  .rail-step[hidden] {
+    display: none;
+  }
+
+  .rail {
+    border-radius: var(--radius) 0 0 var(--radius);
+    margin-right: calc(-1 * var(--pad));
+  }
+
+  .rail img {
+    height: 118px;
+  }
+}

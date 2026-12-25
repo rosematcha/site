@@ -55,7 +55,7 @@
         "Independently designed curricula for 3-D photography and DIY iPad photography, introducing youth to camera fundamentals, editing, and accessible creative techniques.",
         "Select course materials and guide students through hands-on projects in a family-centered learning environment."
       ],
-      "lenses": ["arts"]
+      "lenses": ["arts", "education"]
     },
     {
       "title": "Contract Web Development",
@@ -83,7 +83,7 @@
         "Supported student work recognized with awards at local film festivals.",
         "Managed studio equipment and digital resources; coordinated enrollment, documentation, family communication, and program operations."
       ],
-      "lenses": ["arts"]
+      "lenses": ["arts", "education"]
     },
     {
       "title": "Office Aide & Voter Information Specialist",
@@ -122,7 +122,7 @@
       "details": [
         "Provide event photography and digital media creation for diverse clients and occasions."
       ],
-      "lenses": []
+      "lenses": ["arts"]
     },
     {
       "title": "Operations Manager / Systems Coordinator",
@@ -194,7 +194,7 @@
     },
     {
       "label": "Creative",
-      "lenses": ["arts"],
+      "lenses": ["arts", "education"],
       "items": [
         "Adobe Creative Cloud",
         "photography",

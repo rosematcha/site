@@ -1,0 +1,106 @@
+[
+  {
+    "date": "2026-12-23T04:59:15Z",
+    "project": "Ciphermaniac",
+    "kind": "feat",
+    "text": "show a decklist as cards, or as an opening hand with its odds",
+    "url": "https://github.com/rosematcha/ciphermaniac/commit/5a6fddf76f1b7d7d746d23b96118f6f87c1f7614",
+    "id": "ciphermaniac"
+  },
+  {
+    "date": "2026-12-09T19:16:01Z",
+    "project": "Ciphermaniac",
+    "kind": "feat",
+    "text": "print color stickers and download labels as a PDF",
+    "url": "https://github.com/rosematcha/ciphermaniac/commit/1631fd48c2cbb192bdabe862e90b354afde678ef",
+    "id": "ciphermaniac"
+  },
+  {
+    "date": "2026-11-30T04:25:15Z",
+    "project": "Ciphermaniac",
+    "kind": "feat",
+    "text": "prototype a play-money draft for live events at /tools/draft",
+    "url": "https://github.com/rosematcha/ciphermaniac/commit/ec4758a052b75620ad72b8a935f5b2ec0eb47989",
+    "id": "ciphermaniac"
+  },
+  {
+    "date": "2026-11-27T18:27:56Z",
+    "project": "Ciphermaniac",
+    "kind": "feat",
+    "text": "rank formats as three-card fans",
+    "url": "https://github.com/rosematcha/ciphermaniac/commit/3343e7831aeb6e8a03885ba41634a01892b19ca8",
+    "id": "ciphermaniac"
+  },
+  {
+    "date": "2026-11-24T13:38:44Z",
+    "project": "Ciphermaniac Events",
+    "kind": "feat",
+    "text": "show a new event's archetypes once it ends",
+    "url": "https://github.com/ciphermaniac-tcg/events/commit/7f8c64e711cf94bd2ed656936ed20a5c0554b0dc",
+    "id": "events"
+  },
+  {
+    "date": "2026-11-22T19:02:17Z",
+    "project": "Ciphermaniac",
+    "kind": "feat",
+    "text": "give the 100 largest archetypes with 5+ decks a page",
+    "url": "https://github.com/rosematcha/ciphermaniac/commit/cdaf328a497ba7282e515d7adbf4cd63a6c08016",
+    "id": "ciphermaniac"
+  },
+  {
+    "date": "2026-11-19T18:58:10Z",
+    "project": "Ciphermaniac Events",
+    "kind": "feat",
+    "text": "open a table's menu with its seats and a stream overlay link",
+    "url": "https://github.com/ciphermaniac-tcg/events/commit/de0fac7356af1736fd3a5cc3136f9b8c026c3fba",
+    "id": "events"
+  },
+  {
+    "date": "2026-10-28T00:59:41Z",
+    "project": "Ciphermaniac",
+    "kind": "feat",
+    "text": "publish Japanese City Leagues as a format",
+    "url": "https://github.com/rosematcha/ciphermaniac/commit/723d4d43f0560268607a4be3d243eb7e4d3a327a",
+    "id": "ciphermaniac"
+  },
+  {
+    "date": "2026-09-09T19:39:21Z",
+    "project": "FilmScraper",
+    "kind": "feat",
+    "text": "make current theater listings easier to browse",
+    "url": "https://github.com/rosematcha/filmscraper/commit/a06f1776b805a16a7860708928b3854d7c0bbbbf",
+    "id": "filmscraper"
+  },
+  {
+    "date": "2026-08-24T01:55:23Z",
+    "project": "Balatro3DS",
+    "kind": "feat",
+    "text": "reorder collection cards live while dragging",
+    "url": "https://github.com/rosematcha/Balatro3DS/commit/e9e22f50da88444294585014f0c51dcdbe0b7482",
+    "id": "balatro3ds"
+  },
+  {
+    "date": "2026-08-16T17:35:17Z",
+    "project": "Balatro3DS",
+    "kind": "feat",
+    "text": "add seeded runs, challenges, unlocks, and career progression",
+    "url": "https://github.com/rosematcha/Balatro3DS/commit/8e2935ea464182e51d0e4d9c168c5f41999cb399",
+    "id": "balatro3ds"
+  },
+  {
+    "date": "2026-08-10T22:28:09Z",
+    "project": "FilmScraper",
+    "kind": "feat",
+    "text": "weekly email signup on the site",
+    "url": "https://github.com/rosematcha/filmscraper/commit/651d1ac78bdcde5ea9fb6058e2c3d276e9104b32",
+    "id": "filmscraper"
+  },
+  {
+    "date": "2026-08-03T14:33:02Z",
+    "project": "FilmScraper",
+    "kind": "feat",
+    "text": "add San Antonio Public Library screenings",
+    "url": "https://github.com/rosematcha/filmscraper/commit/1a40d7be3264a2ea46070da7124e25da05dcfe87",
+    "id": "filmscraper"
+  }
+]

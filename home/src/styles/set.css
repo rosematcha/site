@@ -1,0 +1,126 @@
+/* One photo set: 3-column sheet + dialog lightbox viewer. */
+
+.page-set .set-head {
+  align-items: end;
+}
+
+.page-set .set-head p {
+  color: var(--muted);
+  margin: 0;
+}
+
+.page-set .sheet {
+  column-gap: 12px;
+  columns: 3;
+}
+
+.page-set .shot {
+  background: var(--layer);
+  border: 0;
+  border-radius: var(--radius);
+  break-inside: avoid;
+  cursor: zoom-in;
+  display: block;
+  margin: 0 0 12px;
+  overflow: hidden;
+  padding: 0;
+  width: 100%;
+}
+
+.page-set .shot img {
+  height: auto;
+  transition: scale 260ms var(--ease-out);
+  width: 100%;
+}
+
+@media (hover: hover) {
+  .page-set .shot:hover img {
+    scale: 1.025;
+  }
+}
+
+.page-set .set-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4) var(--space-6);
+  justify-content: space-between;
+  padding-top: var(--space-6);
+}
+
+.page-set .set-nav a {
+  display: grid;
+  gap: 2px;
+  min-height: 44px;
+  text-decoration: none;
+}
+
+.page-set .set-nav a:last-child {
+  margin-left: auto;
+  text-align: right;
+}
+
+.page-set .set-nav span {
+  color: var(--muted);
+  font-size: var(--text-sm);
+}
+
+.page-set .set-nav strong {
+  font: 700 var(--text-xl) / 1.1 var(--heading);
+  letter-spacing: -0.03em;
+  transition: color var(--duration) ease-out;
+}
+
+@media (hover: hover) {
+  .page-set .set-nav a:hover strong {
+    color: var(--accent);
+  }
+}
+
+dialog.viewer[open] {
+  display: flex;
+  flex-direction: column;
+  height: calc(100dvh - 32px);
+  max-height: none;
+  max-width: none;
+  overflow: hidden;
+  width: min(1180px, calc(100vw - 32px));
+}
+
+.viewer .rm-dialog-well {
+  border-right: 0;
+  container-type: size;
+  flex: 1;
+  min-height: 0;
+  padding: 16px;
+}
+
+.viewer .rm-dialog-well img {
+  aspect-ratio: var(--shape);
+  border-radius: var(--radius-sm);
+  height: auto;
+  width: min(100cqw, var(--w) * 1px, 100cqh * var(--shape));
+}
+
+.viewer .rm-dialog-close {
+  background: var(--layer);
+  border-color: var(--edge);
+  color: var(--ink);
+}
+
+.viewer-step {
+  display: flex;
+  gap: 8px;
+  margin-left: auto;
+}
+
+@media (width <= 900px) {
+  .page-set .sheet {
+    columns: 2;
+  }
+}
+
+@media (width <= 650px) {
+  .page-set .sheet {
+    columns: 1;
+  }
+}
